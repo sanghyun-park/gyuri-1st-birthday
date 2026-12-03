@@ -94,8 +94,16 @@
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: calc(24px + env(safe-area-inset-top)) var(--gutter) calc(32px + env(safe-area-inset-bottom));
+  background: var(--cream);
+}
+/* 위: 사진 (남는 높이를 모두 사용, 최소 화면의 40%) */
+.cover__photo {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 40svh;
+  display: flex;
+  justify-content: center;
+  padding-top: calc(20px + env(safe-area-inset-top));
   isolation: isolate;
 }
 .cover__bg {
@@ -103,21 +111,15 @@
   inset: 0;
   z-index: -2;
 }
-/* 사진 위쪽은 그대로, 아래쪽은 크림색으로 스며들게 해서 글자가 잘 읽히도록 */
+/* 사진 아래쪽만 크림색으로 스며들게 */
 .cover__shade {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 248, 236, 0) 0%,
-    rgba(255, 248, 236, 0) 34%,
-    rgba(255, 248, 236, 0.82) 54%,
-    var(--cream) 68%
-  );
+  background: linear-gradient(180deg, rgba(255, 248, 236, 0) 72%, var(--cream) 100%);
 }
 .cover__eyebrow {
-  align-self: center;
+  align-self: flex-start;
   padding: 4px 14px;
   border-radius: 999px;
   background: rgba(255, 253, 248, 0.82);
@@ -127,7 +129,11 @@
   font-size: 15px;
   color: var(--brown-soft);
 }
+/* 아래: 이름·날짜·장소 (항상 사진 밑에 위치) */
 .cover__body {
+  position: relative;
+  margin-top: -12px;
+  padding: 0 var(--gutter) calc(28px + env(safe-area-inset-bottom));
   text-align: center;
 }
 .cover__concept {
@@ -586,11 +592,33 @@
 
 /* 대표 사진이 없을 때 자리 표시 글자가 제목과 겹치지 않도록 */
 .cover .img-placeholder {
-  justify-content: flex-start;
-  padding-top: 52vh;
+  justify-content: center;
 }
 .interlude .img-placeholder,
 .closing .img-placeholder {
   justify-content: flex-start;
   padding-top: 40vh;
+}
+
+/* 화면 높이가 낮은 기기(폴더블 바깥 화면, 작은 폰 등)에서는 글 영역을 조금 촘촘하게 */
+@media (max-height: 700px) {
+  .cover__title {
+    font-size: 24px;
+  }
+  .cover__concept {
+    margin-bottom: 6px;
+  }
+  .cover__lead {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .cover__info {
+    margin-top: 14px;
+    padding: 10px 0;
+    line-height: 1.7;
+  }
+  .cover__actions {
+    margin-top: 14px;
+  }
 }
