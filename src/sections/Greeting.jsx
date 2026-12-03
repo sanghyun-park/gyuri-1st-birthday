@@ -11,7 +11,7 @@ export default function Greeting() {
   return (
     <section className="section greeting">
       <Reveal className="arch">
-        <ParallaxImage {...greeting.image} ratio="3 / 4" speed={0.08} />
+        <ParallaxImage {...greeting.image} ratio={greeting.image.ratio ?? '3 / 4'} speed={0.05} />
       </Reveal>
 
       <SectionHead eyebrow={greeting.eyebrow} title={greeting.title} doodle={<Flower size={26} />} />
