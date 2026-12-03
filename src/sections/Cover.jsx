@@ -11,10 +11,12 @@ export default function Cover() {
 
   return (
     <section className="cover" id="top">
-      <ParallaxImage className="cover__bg" {...cover.image} speed={0.14} eager />
-      <div className="cover__shade" aria-hidden="true" />
-
-      <p className="cover__eyebrow">{cover.eyebrow}</p>
+      {/* 사진 영역과 글 영역을 나눠, 화면 높이가 낮아도 글자가 얼굴을 가리지 않게 합니다 */}
+      <div className="cover__photo">
+        <ParallaxImage className="cover__bg" {...cover.image} speed={0.12} eager />
+        <div className="cover__shade" aria-hidden="true" />
+        <p className="cover__eyebrow">{cover.eyebrow}</p>
+      </div>
 
       <div className="cover__body">
         <p className="cover__concept">
