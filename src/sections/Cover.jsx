@@ -11,7 +11,7 @@ export default function Cover() {
 
   return (
     <section className="cover" id="top">
-      <ParallaxImage className="cover__bg" {...cover.image} speed={0.22} eager />
+      <ParallaxImage className="cover__bg" {...cover.image} speed={0.14} eager />
       <div className="cover__shade" aria-hidden="true" />
 
       <p className="cover__eyebrow">{cover.eyebrow}</p>

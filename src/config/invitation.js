@@ -56,7 +56,7 @@ export const invitation = {
       src: 'images/01-cover.jpg',
       alt: `${BABY_NAME}의 첫 생일 대표 사진`,
       label: '01 · 대표 사진 (세로)',
-      position: 'center 35%', // 얼굴이 잘리면 조정 (object-position)
+      position: 'center', // 얼굴이 잘리면 조정 (object-position)
     },
   },
 
