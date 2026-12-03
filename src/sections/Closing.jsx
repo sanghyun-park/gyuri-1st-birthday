@@ -25,8 +25,11 @@ export default function Closing() {
   return (
     <>
       <section className="closing">
-        <ParallaxImage className="bleed__bg" {...closing.image} speed={0.2} />
-        <div className="bleed__shade bleed__shade--deep" aria-hidden="true" />
+        {/* 위: 사진 (3:4 고정) / 아래: 감사 인사 — 화면 높이와 관계없이 글이 사진을 가리지 않습니다 */}
+        <div className="closing__photo">
+          <ParallaxImage className="bleed__bg" {...closing.image} speed={0.08} />
+          <div className="closing__fade" aria-hidden="true" />
+        </div>
         <Reveal className="closing__text">
           <Heart size={22} />
           <h2>{closing.title}</h2>

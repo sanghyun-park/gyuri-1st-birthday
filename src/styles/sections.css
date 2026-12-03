@@ -549,18 +549,28 @@
 /* ───────── 10. 마무리 ───────── */
 .closing {
   position: relative;
-  min-height: 92vh;
-  min-height: 92svh;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 0 var(--gutter) 72px;
+  background: var(--cream);
+}
+.closing__photo {
+  position: relative;
+  aspect-ratio: 3 / 4;
   isolation: isolate;
 }
+.closing__photo > .parallax {
+  z-index: -2;
+}
+.closing__fade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(255, 248, 236, 0) 78%, var(--cream) 100%);
+}
 .closing__text {
-  color: #fff;
+  position: relative;
+  margin-top: -8px;
+  padding: 0 var(--gutter) 24px;
+  color: var(--brown);
   text-align: center;
-  text-shadow: 0 1px 12px rgba(40, 26, 18, 0.35);
 }
 .closing__text .doodle {
   margin: 0 auto 12px;
@@ -594,8 +604,7 @@
 .cover .img-placeholder {
   justify-content: center;
 }
-.interlude .img-placeholder,
-.closing .img-placeholder {
+.interlude .img-placeholder {
   justify-content: flex-start;
   padding-top: 40vh;
 }
