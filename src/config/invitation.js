@@ -176,7 +176,7 @@ export const invitation = {
     image: {
       src: 'images/10-closing.jpg',
       alt: '마지막 인사 사진',
-      label: '10 · 마무리 사진 (세로)',
+      label: '10 · 마무리 사진 (세로 3:4)',
       position: 'center 30%',
     },
   },
