@@ -68,7 +68,8 @@ export const invitation = {
     image: {
       src: 'images/02-greeting.jpg',
       alt: `${BABY_NAME}의 사진`,
-      label: '02 · 인사말 사진',
+      label: '02 · 인사말 사진 (가족사진)',
+      ratio: '1 / 1', // 가족사진이라 정사각형 액자
     },
     body: [
       '작은 손을 처음 맞잡았던 날부터\n어느덧 일 년이 흘렀습니다.',
@@ -86,8 +87,8 @@ export const invitation = {
     items: [
       {
         title: '처음 만난 날',
-        when: '{{태어난_날짜}}',
-        caption: '{{사진_1_짧은_설명}}',
+        when: '2026년 1월 3일',
+        caption: '세상에 나와 엄마 품에 안기다',
         image: { src: 'images/03-growth-newborn.jpg', alt: '처음 만난 날', label: '03 · 처음 만난 날' },
       },
       {

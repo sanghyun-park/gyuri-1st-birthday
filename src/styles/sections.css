@@ -201,15 +201,16 @@
   text-align: center;
 }
 .arch {
-  width: 62%;
+  width: 86%;
   margin: 0 auto 48px;
   padding: 8px;
-  border-radius: 999px 999px var(--radius) var(--radius);
+  /* 위쪽만 완만한 아치: 가장자리 인물이 잘리지 않을 정도로 */
+  border-radius: 50% 50% var(--radius) var(--radius) / 16% 16% var(--radius) var(--radius);
   background: var(--paper);
   box-shadow: var(--shadow);
 }
 .arch .parallax {
-  border-radius: 999px 999px 12px 12px;
+  border-radius: 50% 50% 12px 12px / 15% 15% 12px 12px;
 }
 .poem {
   font-family: var(--font-serif);
