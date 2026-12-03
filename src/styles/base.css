@@ -1,0 +1,240 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--outside);
+  color: var(--brown);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* 데스크톱에서는 가운데 모바일 폭으로 */
+.page {
+  min-height: 100vh;
+}
+.app {
+  position: relative;
+  max-width: var(--app-width);
+  margin: 0 auto;
+  background: var(--cream);
+  overflow: hidden;
+  box-shadow: 0 0 60px -30px rgba(74, 52, 39, 0.4);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ───────── 플레이스홀더 표시 ───────── */
+.ph {
+  color: inherit;
+  background: linear-gradient(transparent 52%, rgba(245, 214, 123, 0.75) 52%);
+  border-bottom: 1px dashed var(--butter-deep);
+  padding: 0 2px;
+  font-size: 0.92em;
+}
+
+/* ───────── 패럴랙스 ───────── */
+.parallax {
+  position: relative;
+  overflow: hidden;
+  background: var(--cream-deep);
+}
+.parallax__layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--parallax-overflow, 15%) * -1);
+  bottom: calc(var(--parallax-overflow, 15%) * -1);
+  will-change: transform;
+}
+.img-fill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  color: var(--brown-soft);
+  font-size: 13px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.7), transparent 45%),
+    radial-gradient(circle at 75% 80%, rgba(244, 205, 196, 0.45), transparent 50%),
+    linear-gradient(160deg, var(--butter-soft), var(--cream-deep));
+}
+.img-placeholder small {
+  font-size: 11px;
+  color: var(--brown-mute);
+}
+
+/* ───────── 등장 애니메이션 ───────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s var(--ease) var(--delay, 0ms),
+    transform 0.9s var(--ease) var(--delay, 0ms);
+}
+.reveal.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ───────── 버튼 ───────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease),
+    background 0.2s;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn--primary {
+  background: var(--butter);
+  color: var(--brown);
+}
+.btn--ghost {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--brown);
+}
+.btn--icon {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: var(--paper);
+  border-color: var(--line);
+}
+.btn--wide {
+  width: 100%;
+}
+.btn.is-empty {
+  border: 1px dashed var(--brown-mute);
+  background: transparent;
+  color: var(--brown-mute);
+  cursor: not-allowed;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 12px;
+  vertical-align: 1px;
+  cursor: pointer;
+}
+.chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.icon {
+  flex: none;
+}
+
+/* ───────── 토스트 ───────── */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--brown);
+  color: var(--cream);
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.25s var(--ease);
+  z-index: 50;
+  white-space: nowrap;
+}
+.toast.is-shown {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
