@@ -1,0 +1,38 @@
+/*
+ * 컨셉: 작은 손, 커다란 사랑
+ * 크림 화이트 배경 + 버터 옐로 포인트 + 짙은 브라운 글씨
+ * 여자아이 초대장이라 블러시 핑크를 아주 조금(꽃잎·하트)만 더했습니다.
+ */
+:root {
+  /* color */
+  --cream: #fff8ec;
+  --cream-deep: #f7eedc;
+  --paper: #fffdf8;
+  --butter: #f5d67b;
+  --butter-soft: #fcefc4;
+  --butter-deep: #e9bf4f;
+  --blush: #f4cdc4;
+  --blush-deep: #d98f84;
+  --brown: #4a3427;
+  --brown-soft: #7b6354;
+  --brown-mute: #a8927f;
+  --line: #eadcc5;
+  --outside: #efe5d3; /* 데스크톱에서 초대장 바깥 배경 */
+
+  /* type */
+  --font-serif: 'Gowun Batang', 'Noto Serif KR', serif;
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Noto Sans KR', sans-serif;
+  --font-script: 'Cormorant Garamond', 'Gowun Batang', serif;
+
+  /* layout */
+  --app-width: 440px;
+  --gutter: 28px;
+  --section-y: 96px;
+  --radius: 18px;
+  --radius-lg: 28px;
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --shadow: 0 10px 30px -18px rgba(74, 52, 39, 0.35);
+}

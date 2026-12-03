@@ -1,0 +1,596 @@
+/* ───────── 공통 섹션 ───────── */
+.section {
+  padding: var(--section-y) var(--gutter);
+}
+.section--tint {
+  background: var(--cream-deep);
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 44px;
+}
+.section-head .doodle {
+  margin-bottom: 14px;
+}
+.eyebrow {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--butter-deep);
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.5;
+}
+.section-intro {
+  margin-top: 16px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--brown-soft);
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--brown-mute);
+  margin-bottom: 8px;
+}
+
+.card {
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.card + .card {
+  margin-top: 16px;
+}
+.card--butter {
+  background: var(--butter-soft);
+  box-shadow: none;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.divider span {
+  width: 40px;
+  height: 1px;
+  background: var(--line);
+}
+
+/* 화면 가득 배경 섹션 공통 (Interlude, Closing) */
+.bleed__bg {
+  position: absolute !important;
+  inset: 0;
+}
+.bleed__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(40, 26, 18, 0.05) 30%, rgba(40, 26, 18, 0.42));
+}
+.bleed__shade--deep {
+  background: linear-gradient(180deg, rgba(40, 26, 18, 0) 20%, rgba(40, 26, 18, 0.55) 75%);
+}
+
+/* ───────── 1. 첫 화면 ───────── */
+.cover {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(24px + env(safe-area-inset-top)) var(--gutter) calc(32px + env(safe-area-inset-bottom));
+  isolation: isolate;
+}
+.cover__bg {
+  position: absolute !important;
+  inset: 0;
+  z-index: -2;
+}
+/* 사진 위쪽은 그대로, 아래쪽은 크림색으로 스며들게 해서 글자가 잘 읽히도록 */
+.cover__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 248, 236, 0) 0%,
+    rgba(255, 248, 236, 0) 34%,
+    rgba(255, 248, 236, 0.82) 54%,
+    var(--cream) 68%
+  );
+}
+.cover__eyebrow {
+  align-self: center;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.82);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-script);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--brown-soft);
+}
+.cover__body {
+  text-align: center;
+}
+.cover__concept {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--brown-soft);
+  margin-bottom: 10px;
+}
+.cover__title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.cover__name {
+  display: inline-block;
+  position: relative;
+  font-size: 1.28em;
+  z-index: 0;
+}
+.cover__name::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 0.12em;
+  height: 0.38em;
+  background: var(--butter);
+  border-radius: 6px;
+  opacity: 0.75;
+  z-index: -1;
+}
+.cover__lead {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--brown-soft);
+}
+.cover__info {
+  margin: 20px auto 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.cover__date {
+  font-size: 16px;
+  font-weight: 700;
+}
+.cover__actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); /* 버튼 수에 맞춰 자동 */
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* ───────── 2. 초대 인사 ───────── */
+.greeting {
+  text-align: center;
+}
+.arch {
+  width: 62%;
+  margin: 0 auto 48px;
+  padding: 8px;
+  border-radius: 999px 999px var(--radius) var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.arch .parallax {
+  border-radius: 999px 999px 12px 12px;
+}
+.poem {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 2;
+}
+.poem p + p {
+  margin-top: 26px;
+}
+.signature {
+  margin-top: 44px;
+  font-size: 14px;
+  color: var(--brown-soft);
+}
+.signature strong {
+  color: var(--brown);
+  font-weight: 700;
+}
+.signature .dot {
+  font-style: normal;
+  color: var(--brown-mute);
+}
+
+/* ───────── 3. 성장 이야기 ───────── */
+.growth__list {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+.growth__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.growth__item.is-right {
+  align-items: flex-end;
+  text-align: right;
+}
+.growth__photo {
+  width: 78%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.growth__text {
+  margin-top: 18px;
+  max-width: 80%;
+}
+.growth__num {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--butter-deep);
+}
+.growth__text h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.growth__when {
+  font-size: 12px;
+  color: var(--brown-mute);
+  margin-top: 2px;
+}
+.growth__caption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--brown-soft);
+}
+
+/* ───────── 4. 사진첩 ───────── */
+.gallery__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.gallery__cell .parallax {
+  border-radius: var(--radius);
+}
+.gallery__cell--0 {
+  grid-column: 1 / -1;
+}
+.gallery__cell--2 {
+  margin-top: 36px; /* 엇갈림 */
+}
+
+/* ───────── 5. 쉬어 가는 장면 ───────── */
+.interlude {
+  position: relative;
+  height: 78vh;
+  height: 78svh;
+  min-height: 460px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 var(--gutter) 64px;
+  isolation: isolate;
+}
+.interlude > .parallax,
+.closing > .parallax {
+  z-index: -2;
+}
+.interlude .bleed__shade,
+.closing .bleed__shade {
+  z-index: -1;
+}
+.interlude__text {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.8;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 1px 12px rgba(40, 26, 18, 0.35);
+}
+
+/* ───────── 6. 날짜·장소 ───────── */
+.date-card__date {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+}
+.date-card__time {
+  font-size: 15px;
+  color: var(--brown-soft);
+}
+
+.calendar {
+  margin: 22px auto 0;
+  padding-top: 20px;
+  border-top: 1px dashed var(--line);
+  max-width: 300px;
+}
+.calendar__month {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 4px;
+  font-size: 13px;
+}
+.calendar__wd {
+  font-size: 11px;
+  color: var(--brown-mute);
+  padding-bottom: 6px;
+}
+.calendar__day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.is-sun {
+  color: var(--blush-deep);
+}
+.calendar__day.is-event {
+  background: var(--butter);
+  color: var(--brown);
+  font-weight: 700;
+}
+.dday {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--brown-soft);
+}
+.dday strong {
+  color: var(--brown);
+  background: var(--butter-soft);
+  padding: 1px 8px;
+  border-radius: 999px;
+  margin-left: 2px;
+}
+
+.place__name {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+}
+.place__hall {
+  color: var(--brown-soft);
+}
+.place__addr {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--brown-soft);
+}
+
+.timeline {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  position: relative;
+  padding-left: 20px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  border-left: 1px dashed var(--butter-deep);
+}
+.timeline li {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  font-size: 14px;
+}
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--butter);
+  border: 1px solid var(--brown);
+}
+.timeline__time {
+  min-width: 56px;
+  font-weight: 600;
+}
+.timeline__label {
+  color: var(--brown-soft);
+}
+
+.notice {
+  margin-top: 24px;
+  font-size: 13.5px;
+  text-align: center;
+  color: var(--brown-soft);
+}
+
+/* ───────── 7. 오시는 길 ───────── */
+.place-head {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.map {
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 800 / 580; /* 마이어스 공식 약도 비율 */
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.map-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.map-links .btn {
+  flex: 1;
+  padding: 0 8px;
+  font-size: 13px;
+  min-height: 42px;
+}
+.info {
+  margin-top: 36px;
+}
+.info__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+.info__list > div {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 14px;
+}
+.info__list dt {
+  color: var(--brown-mute);
+}
+.info__text {
+  font-size: 14px;
+  color: var(--brown-soft);
+}
+
+.map .img-fill {
+  object-fit: contain;
+}
+.map-credit {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--brown-mute);
+  text-align: right;
+}
+
+/* ───────── 8. 참석 회신 ───────── */
+.rsvp__text {
+  font-family: var(--font-serif);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+/* ───────── 9. 연락하기 ───────── */
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.contact__card {
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 22px 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.contact__role {
+  font-size: 12px;
+  color: var(--brown-mute);
+}
+.contact__name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  margin: 2px 0 14px;
+}
+.contact__actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ───────── 10. 마무리 ───────── */
+.closing {
+  position: relative;
+  min-height: 92vh;
+  min-height: 92svh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 var(--gutter) 72px;
+  isolation: isolate;
+}
+.closing__text {
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 12px rgba(40, 26, 18, 0.35);
+}
+.closing__text .doodle {
+  margin: 0 auto 12px;
+}
+.closing__text h2 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+.closing__text p {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.95;
+}
+.closing__sign {
+  margin-top: 20px;
+  font-weight: 700;
+}
+
+.footer {
+  padding: 40px var(--gutter) calc(48px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+.footer__copy {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--brown-mute);
+}
+
+/* 대표 사진이 없을 때 자리 표시 글자가 제목과 겹치지 않도록 */
+.cover .img-placeholder {
+  justify-content: flex-start;
+  padding-top: 52vh;
+}
+.interlude .img-placeholder,
+.closing .img-placeholder {
+  justify-content: flex-start;
+  padding-top: 40vh;
+}
