@@ -239,3 +239,34 @@ button {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+/* ───────── 배경음악 버튼 ───────── */
+.bgm {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  right: max(12px, calc((100vw - var(--app-width)) / 2 + 12px));
+  z-index: 40;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 248, 236, 0.82);
+  color: var(--brown);
+  box-shadow: 0 2px 10px rgba(74, 52, 39, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.bgm.is-playing svg {
+  animation: bgm-bob 1.6s ease-in-out infinite;
+}
+@keyframes bgm-bob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-2px) rotate(-6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bgm.is-playing svg { animation: none; }
+}
