@@ -92,10 +92,10 @@ export const invitation = {
         image: { src: 'images/03-growth-newborn.jpg', alt: '처음 만난 날', label: '03 · 처음 만난 날' },
       },
       {
-        title: '웃음이 자란 날',
-        when: '{{N개월}}',
-        caption: '{{사진_2_짧은_설명}}',
-        image: { src: 'images/04-growth-smile.jpg', alt: '환하게 웃는 모습', label: '04 · 웃음이 자란 날' },
+        title: '규리의 백일',
+        when: '2026년 4월 12일',
+        caption: '고운 한복 입고 맞이한 백 번째 날',
+        image: { src: 'images/04-growth-smile.jpg', alt: '백일 한복을 입은 규리', label: '04 · 규리의 백일' },
       },
       {
         title: '어느새 첫 번째 생일',
