@@ -49,6 +49,7 @@ export default function BgmButton() {
       /* noop */
     }
     const a = getAudio();
+    if (!a.paused) return;
     // 서서히 커지기 (iOS는 볼륨 조절을 무시하므로 바로 재생됩니다)
     a.volume = 0;
     a.play()
@@ -81,6 +82,17 @@ export default function BgmButton() {
     return remove;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [available]);
+
+  // 여는 화면의 '초대장 열기' 버튼
+  useEffect(() => {
+    if (!music?.src) return undefined;
+    const onStart = () => {
+      if (!localStorage.getItem(OFF_KEY)) play();
+    };
+    window.addEventListener('app:bgm-start', onStart);
+    return () => window.removeEventListener('app:bgm-start', onStart);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // 다른 앱/탭으로 나가면 멈춤, 돌아오면 이어서
   useEffect(() => {

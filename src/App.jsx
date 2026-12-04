@@ -1,6 +1,7 @@
 import { invitation as cfg } from './config/invitation';
 import { Toast } from './components/ui';
 import BgmButton from './components/BgmButton';
+import Intro from './components/Intro';
 import Cover from './sections/Cover';
 import Greeting from './sections/Greeting';
 import Growth from './sections/Growth';
@@ -37,6 +38,7 @@ export default function App() {
         <Closing />
       </main>
       <BgmButton />
+      <Intro />
       <Toast />
     </div>
   );
