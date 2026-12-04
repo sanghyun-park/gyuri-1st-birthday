@@ -17,6 +17,12 @@ const nick = callName(BABY_NAME); // 받침이 있으면 '이'가 붙습니다 (
 export const invitation = {
   concept: '작은 손, 커다란 사랑',
 
+  /* 배경음악: public/audio/bgm.mp3 파일을 넣으면 오른쪽 위에 ♪ 버튼이 생깁니다 (없으면 숨김) */
+  music: {
+    src: 'audio/bgm.mp3',
+    volume: 0.6,
+  },
+
   baby: {
     name: BABY_NAME,
     nick,
