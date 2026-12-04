@@ -300,30 +300,30 @@
 /* ───────── 5. 쉬어 가는 장면 ───────── */
 .interlude {
   position: relative;
-  height: 78vh;
-  height: 78svh;
-  min-height: 460px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 0 var(--gutter) 64px;
+  background: var(--cream);
+}
+.interlude__photo {
+  position: relative;
+  aspect-ratio: 2 / 3;
   isolation: isolate;
 }
-.interlude > .parallax,
-.closing > .parallax {
+.interlude__photo > .parallax {
   z-index: -2;
 }
-.interlude .bleed__shade,
-.closing .bleed__shade {
+.interlude__fade {
+  position: absolute;
+  inset: 0;
   z-index: -1;
+  background: linear-gradient(180deg, rgba(255, 248, 236, 0) 90%, var(--cream) 100%);
 }
 .interlude__text {
+  position: relative;
+  padding: 20px var(--gutter) 8px;
   font-family: var(--font-serif);
   font-size: 19px;
   line-height: 1.8;
   text-align: center;
-  color: #fff;
-  text-shadow: 0 1px 12px rgba(40, 26, 18, 0.35);
+  color: var(--brown);
 }
 
 /* ───────── 6. 날짜·장소 ───────── */
@@ -604,10 +604,6 @@
 /* 대표 사진이 없을 때 자리 표시 글자가 제목과 겹치지 않도록 */
 .cover .img-placeholder {
   justify-content: center;
-}
-.interlude .img-placeholder {
-  justify-content: flex-start;
-  padding-top: 40vh;
 }
 
 /* 화면 높이가 낮은 기기(폴더블 바깥 화면, 작은 폰 등)에서는 글 영역을 조금 촘촘하게 */
