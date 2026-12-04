@@ -117,6 +117,10 @@ export const invitation = {
     title: '우리의 열두 달',
     images: [
       // wide: true → 한 줄 전체(4:3), 나머지는 3:4로 두 장씩. video가 있으면 움직이는 사진(라이브 포토)
+      // 어릴 적 (신생아~백일 무렵)
+      { src: 'images/live-07.jpg', video: 'videos/live-07.mp4', alt: '바운서에서 하품하는 아기 규리', wide: true, position: 'center 40%' },
+      { src: 'images/live-08.jpg', video: 'videos/live-08.mp4', alt: '모자를 쓰고 웃는 아기 규리' },
+      { src: 'images/live-09.jpg', video: 'videos/live-09.mp4', alt: '아기 의자에서 신난 아기 규리' },
       { src: 'images/06-gallery.jpg', alt: '비행기 놀이기구에 탄 규리', label: '06 · 일상', wide: true, position: 'center 40%' },
       { src: 'images/07-gallery.jpg', alt: '이유식 먹고 웃는 규리', label: '07 · 일상' },
       { src: 'images/live-02.jpg', video: 'videos/live-02.mp4', alt: '빨래 바구니에 앉아 웃는 규리' },
