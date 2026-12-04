@@ -95,7 +95,7 @@ export const invitation = {
         title: '규리의 백일',
         when: '2026년 4월 12일',
         caption: '고운 한복 입고 맞이한 백 번째 날',
-        image: { src: 'images/04-growth-smile.jpg', alt: '백일 한복을 입은 규리', label: '04 · 규리의 백일' },
+        image: { src: 'images/04-growth-smile.jpg', alt: '백일상 앞에 앉은 규리', label: '04 · 규리의 백일' },
       },
       {
         title: '어느새 첫 번째 생일',
