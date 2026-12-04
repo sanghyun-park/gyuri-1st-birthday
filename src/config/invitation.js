@@ -123,7 +123,7 @@ export const invitation = {
     image: {
       src: 'images/09-interlude.jpg',
       alt: '',
-      label: '09 · 배경 사진 (가로·세로 모두 가능)',
+      label: '09 · 배경 사진 (정사각형)',
       position: 'center',
     },
   },

@@ -304,17 +304,11 @@
 }
 .interlude__photo {
   position: relative;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 1 / 1;
   isolation: isolate;
 }
 .interlude__photo > .parallax {
   z-index: -2;
-}
-.interlude__fade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(255, 248, 236, 0) 90%, var(--cream) 100%);
 }
 .interlude__text {
   position: relative;
