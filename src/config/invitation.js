@@ -20,7 +20,6 @@ export const invitation = {
   /* 배경음악: public/audio/bgm.mp3 파일을 넣으면 오른쪽 위에 ♪ 버튼이 생깁니다 (없으면 숨김) */
   music: {
     src: 'audio/bgm.mp3',
-    volume: 0.6,
   },
 
   baby: {
