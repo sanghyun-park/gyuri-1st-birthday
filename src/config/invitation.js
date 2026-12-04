@@ -88,7 +88,7 @@ export const invitation = {
       {
         title: '처음 만난 날',
         when: '2026년 1월 3일',
-        caption: '세상에 나와 엄마 품에 안기다',
+        caption: '세상에 나와 엄마 품에 안긴 날',
         image: { src: 'images/03-growth-newborn.jpg', alt: '처음 만난 날', label: '03 · 처음 만난 날' },
       },
       {
