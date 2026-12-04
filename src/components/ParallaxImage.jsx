@@ -1,5 +1,6 @@
 import { useParallax } from '../hooks/useParallax';
 import SafeImage from './SafeImage';
+import LiveVideo from './LiveVideo';
 
 /**
  * 패럴랙스 사진 프레임.
@@ -8,6 +9,7 @@ import SafeImage from './SafeImage';
  */
 export default function ParallaxImage({
   src,
+  video,
   alt,
   label,
   position,
@@ -26,7 +28,11 @@ export default function ParallaxImage({
       style={{ aspectRatio: ratio, '--parallax-overflow': `${speed * 100}%` }}
     >
       <div ref={layerRef} className="parallax__layer">
-        <SafeImage src={src} alt={alt} label={label} position={position} eager={eager} />
+        {video ? (
+          <LiveVideo video={video} poster={src} alt={alt} position={position} />
+        ) : (
+          <SafeImage src={src} alt={alt} label={label} position={position} eager={eager} />
+        )}
       </div>
       {children}
     </div>
