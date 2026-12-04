@@ -10,8 +10,7 @@ export default function Interlude() {
   return (
     <section className="interlude">
       <div className="interlude__photo">
-        <ParallaxImage className="bleed__bg" {...interlude.image} speed={0.08} />
-        <div className="interlude__fade" aria-hidden="true" />
+        <ParallaxImage className="bleed__bg" {...interlude.image} speed={0} />
       </div>
       <Reveal as="p" className="interlude__text">
         <T>{interlude.lines}</T>
