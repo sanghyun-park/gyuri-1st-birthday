@@ -111,9 +111,15 @@ export const invitation = {
     eyebrow: 'Little moments',
     title: '우리의 열두 달',
     images: [
-      { src: 'images/06-gallery.jpg', alt: '비행기 놀이기구에 탄 규리', label: '06 · 일상', position: 'center 40%' },
+      { src: 'images/06-gallery.jpg', alt: '비행기 놀이기구에 탄 규리', label: '06 · 일상', wide: true, position: 'center 40%' },
       { src: 'images/07-gallery.jpg', alt: '이유식 먹고 웃는 규리', label: '07 · 일상' },
       { src: 'images/08-gallery.jpg', alt: '아기 의자에 앉아 웃는 규리', label: '08 · 일상' },
+      // 움직이는 사진 (라이브 포토 → videos/*.mp4, 정지 화면 images/live-*.jpg)
+      { src: 'images/live-02.jpg', video: 'videos/live-02.mp4', alt: '빨래 바구니에 앉아 웃는 규리' },
+      { src: 'images/live-03.jpg', video: 'videos/live-03.mp4', alt: '보라색 우주복을 입고 웃는 규리' },
+      { src: 'images/live-01.jpg', video: 'videos/live-01.mp4', alt: '장난감을 들고 노는 규리', wide: true, position: 'center 25%' },
+      { src: 'images/live-04.jpg', video: 'videos/live-04.mp4', alt: '눈을 찡긋 감고 웃는 규리' },
+      { src: 'images/live-05.jpg', video: 'videos/live-05.mp4', alt: '카시트에서 손뼉 치는 규리' },
     ],
   },
 

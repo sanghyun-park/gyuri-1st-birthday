@@ -290,10 +290,10 @@
 .gallery__cell .parallax {
   border-radius: var(--radius);
 }
-.gallery__cell--0 {
+.gallery__cell--wide {
   grid-column: 1 / -1;
 }
-.gallery__cell--2 {
+.gallery__cell--right {
   margin-top: 36px; /* 엇갈림 */
 }
 
