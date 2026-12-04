@@ -99,9 +99,9 @@ export const invitation = {
       },
       {
         title: '어느새 첫 번째 생일',
-        when: '{{최근_촬영_시기}}',
-        caption: '{{사진_3_짧은_설명}}',
-        image: { src: 'images/05-growth-now.jpg', alt: '최근 모습', label: '05 · 최근 모습' },
+        when: '생후 11개월',
+        caption: '두 발로 서서 세상을 만나는 중',
+        image: { src: 'images/05-growth-now.jpg', alt: '장난감을 잡고 서서 웃는 규리', label: '05 · 최근 모습' },
       },
     ],
   },
