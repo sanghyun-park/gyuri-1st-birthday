@@ -47,7 +47,7 @@ export default function BgmButton() {
     a.volume = 0;
     a.play()
       .then(() => {
-        const target = music.volume ?? 0.6;
+        const target = music.volume ?? 1;
         const t = setInterval(() => {
           a.volume = Math.min(target, a.volume + 0.05);
           if (a.volume >= target) clearInterval(t);
