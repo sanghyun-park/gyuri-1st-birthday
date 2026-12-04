@@ -42,6 +42,12 @@ export default function BgmButton() {
   };
 
   const play = () => {
+    // iOS 17+: 무음(벨소리) 스위치가 켜져 있어도 미디어로 재생되도록 요청 (지원하지 않으면 무시)
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    } catch {
+      /* noop */
+    }
     const a = getAudio();
     // 서서히 커지기 (iOS는 볼륨 조절을 무시하므로 바로 재생됩니다)
     a.volume = 0;
