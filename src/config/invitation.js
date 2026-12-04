@@ -111,9 +111,9 @@ export const invitation = {
     eyebrow: 'Little moments',
     title: '우리의 열두 달',
     images: [
-      { src: 'images/06-gallery.jpg', alt: '일상 사진 1', label: '06 · 일상' },
-      { src: 'images/07-gallery.jpg', alt: '일상 사진 2', label: '07 · 일상' },
-      { src: 'images/08-gallery.jpg', alt: '일상 사진 3', label: '08 · 일상' },
+      { src: 'images/06-gallery.jpg', alt: '비행기 놀이기구에 탄 규리', label: '06 · 일상', position: 'center 40%' },
+      { src: 'images/07-gallery.jpg', alt: '이유식 먹고 웃는 규리', label: '07 · 일상' },
+      { src: 'images/08-gallery.jpg', alt: '아기 의자에 앉아 웃는 규리', label: '08 · 일상' },
     ],
   },
 
