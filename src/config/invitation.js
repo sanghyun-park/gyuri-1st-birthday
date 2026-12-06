@@ -72,7 +72,7 @@ export const invitation = {
     // 사진 02 · 아치형 액자
     image: {
       src: 'images/02-greeting.jpg',
-      alt: `${BABY_NAME}의 사진`,
+      alt: `${BABY_NAME}와 가족 사진`,
       label: '02 · 인사말 사진 (가족사진)',
       ratio: '1 / 1', // 가족사진이라 정사각형 액자
     },
