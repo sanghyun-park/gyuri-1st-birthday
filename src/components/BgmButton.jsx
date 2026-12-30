@@ -94,6 +94,9 @@ export default function BgmButton() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // 화면에서 사라지면(행사 종료 후 감사 화면 등) 음악도 멈춤
+  useEffect(() => () => audioRef.current?.pause(), []);
+
   // 다른 앱/탭으로 나가면 멈춤, 돌아오면 이어서
   useEffect(() => {
     let resume = false;

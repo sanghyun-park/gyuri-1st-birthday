@@ -1,9 +1,12 @@
+import { useEffect, useState } from 'react';
 import { invitation as cfg } from './config/invitation';
 import { Toast } from './components/ui';
 import BgmButton from './components/BgmButton';
 import Intro from './components/Intro';
 import Cover from './sections/Cover';
 import LuckyNumber from './sections/LuckyNumber';
+import ThankYou from './sections/ThankYou';
+import { getEventPhase } from './utils/eventPhase';
 import Greeting from './sections/Greeting';
 import Growth from './sections/Growth';
 import Gallery from './sections/Gallery';
@@ -24,11 +27,21 @@ import Closing from './sections/Closing';
  *   09 쉬어 가는 장면 배경      10 마무리 배경
  */
 export default function App() {
+  // 페이지를 열어 둔 채 시간이 지나도 바뀌도록 30초마다 다시 확인
+  const [phase, setPhase] = useState(getEventPhase);
+  useEffect(() => {
+    const t = setInterval(() => setPhase(getEventPhase()), 30000);
+    return () => clearInterval(t);
+  }, []);
+
+  // 행사가 끝나면 초대장 전체를 가리고 감사 인사만 (개인정보 보호)
+  if (phase === 'ended') return <ThankYou />;
+
   return (
     <div className="page">
       <main className="app">
         <Cover />
-        <LuckyNumber />
+        {phase === 'lucky' && <LuckyNumber />}
         <Greeting />
         <Growth />
         <Gallery />
