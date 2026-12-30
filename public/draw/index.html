@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#fff8ec" />
+<title>행운 번호 뽑기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" />
+<style>
+  :root { --cream:#fff8ec; --cream-deep:#f7eedc; --paper:#fffdf8; --butter:#f5d67b; --butter-soft:#fcefc4; --butter-deep:#e9bf4f; --blush:#f4cdc4; --brown:#4a3427; --brown-soft:#7b6354; --brown-mute:#a8927f; --line:#eadcc5; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    min-height: 100svh; display: flex; flex-direction: column;
+    padding: calc(16px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));
+    background: var(--cream); color: var(--brown); text-align: center;
+    font-family: 'Gowun Batang', serif; word-break: keep-all; -webkit-font-smoothing: antialiased;
+    -webkit-user-select: none; user-select: none; overscroll-behavior: none;
+  }
+  header .script { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: var(--butter-deep); }
+  header h1 { font-size: 20px; font-weight: 700; }
+  .stage { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4vh; min-height: 0; }
+  .ticket {
+    position: relative; width: 100%; max-width: 520px; padding: 4vh 12px;
+    border-radius: 28px; background: var(--butter-soft); border: 2px dashed var(--butter-deep);
+    box-shadow: 0 10px 30px -18px rgba(74,52,39,.35);
+  }
+  .ticket::before, .ticket::after { content: ''; position: absolute; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: var(--cream); }
+  .ticket::before { left: -14px; } .ticket::after { right: -14px; }
+  .num { display: flex; justify-content: center; gap: .06em; font-size: min(34vw, 22vh, 190px); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .num span { display: inline-block; width: .68em; transition: transform .25s cubic-bezier(.22,.61,.36,1), color .25s; }
+  .num span.rolling { color: var(--brown-mute); }
+  .num span.done { animation: pop .45s cubic-bezier(.22,.61,.36,1); }
+  .num.idle span { color: var(--line); }
+  .hint { margin-top: 1.5vh; font-size: 14px; color: var(--brown-soft); min-height: 1.6em; }
+  button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+  .draw {
+    width: 100%; max-width: 520px; min-height: 64px; border-radius: 999px;
+    background: var(--butter); font-size: 20px; font-weight: 700;
+    box-shadow: 0 10px 24px -14px rgba(233,191,79,.9); transition: transform .1s;
+  }
+  .draw:active { transform: scale(.97); }
+  .draw:disabled { opacity: .55; }
+  footer { margin-top: 2vh; }
+  .history { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 30px; }
+  .history li { list-style: none; padding: 3px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .history li:first-child { background: var(--butter-soft); border-color: var(--butter-deep); font-weight: 700; }
+  .tools { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 12px; font-size: 13px; color: var(--brown-mute); }
+  .tools label { display: inline-flex; align-items: center; gap: 6px; }
+  .tools input { width: 18px; height: 18px; accent-color: var(--butter-deep); }
+  .tools button { background: none; text-decoration: underline; color: var(--brown-mute); font-size: 13px; }
+  @keyframes pop { 0% { transform: scale(1.35); } 100% { transform: scale(1); } }
+  /* 가로 화면 / 낮은 화면 */
+  @media (max-height: 520px) {
+    body { flex-direction: row; flex-wrap: wrap; align-content: center; gap: 0 24px; }
+    header { width: 100%; } header .script { display: none; }
+    .stage { flex: 1 1 55%; gap: 2vh; } footer { flex: 1 1 35%; align-self: center; margin: 0; }
+    .num { font-size: min(15vw, 30vh); } .ticket { padding: 2.5vh 12px; } .draw { min-height: 52px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .num span.done { animation: none; } }
+</style>
+</head>
+<body>
+<header>
+  <p class="script">Lucky draw</p>
+  <h1>규리 돌잔치 행운 번호 뽑기</h1>
+</header>
+
+<main class="stage">
+  <div class="ticket">
+    <div class="num idle" id="num" aria-live="polite"><span>?</span><span>?</span><span>?</span></div>
+    <p class="hint" id="hint">버튼을 눌러 번호를 뽑아 주세요</p>
+  </div>
+  <button class="draw" id="draw" type="button">번호 뽑기</button>
+</main>
+
+<footer>
+  <ul class="history" id="history" aria-label="뽑은 번호"></ul>
+  <div class="tools">
+    <label><input type="checkbox" id="unique" checked /> 나온 번호 제외</label>
+    <button type="button" id="reset">기록 지우기</button>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const MIN = 100, MAX = 999;           // 초대장 행운 번호와 같은 범위
+  const KEY = 'gyuri-draw-history';
+  const $num = document.getElementById('num');
+  const $hint = document.getElementById('hint');
+  const $draw = document.getElementById('draw');
+  const $history = document.getElementById('history');
+  const $unique = document.getElementById('unique');
+  const digits = [...$num.children];
+
+  let history = [];
+  try { history = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(history)); } catch {} };
+  const render = () => {
+    $history.innerHTML = history.map((n, i) => `<li title="${history.length - i}번째">${n}</li>`).join('');
+  };
+  render();
+
+  const rand = (n) => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % n; };
+  function pick() {
+    const pool = MAX - MIN + 1;
+    if ($unique.checked && history.length >= pool) return null;
+    let n;
+    do { n = MIN + rand(pool); } while ($unique.checked && history.includes(n));
+    return n;
+  }
+
+  // 화면 꺼짐 방지 (지원하는 경우)
+  let lock = null;
+  const keepAwake = async () => { try { lock = await navigator.wakeLock?.request('screen'); } catch {} };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && lock) keepAwake(); });
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  $draw.addEventListener('click', () => {
+    keepAwake();
+    const n = pick();
+    if (n == null) { $hint.textContent = '모든 번호가 나왔어요. 기록을 지워 주세요.'; return; }
+    const target = String(n).split('');
+    $draw.disabled = true;
+    $num.classList.remove('idle');
+    $hint.textContent = '두근두근…';
+    digits.forEach((d) => { d.classList.remove('done'); d.classList.add('rolling'); });
+
+    const stopAt = reduced ? [0, 0, 0] : [4200, 4600, 5000]; // 5초 동안 촤라라 돌다가 끝에서 한 자리씩 확정 (ms)
+    const start = performance.now();
+    const tick = (t) => {
+      const el = t - start;
+      let running = false;
+      digits.forEach((d, i) => {
+        if (d.classList.contains('done')) return;
+        if (el >= stopAt[i]) {
+          d.textContent = target[i];
+          d.classList.remove('rolling'); d.classList.add('done');
+          if (navigator.vibrate) navigator.vibrate(30);
+        } else {
+          running = true;
+          d.textContent = i === 0 ? String(1 + rand(9)) : String(rand(10));
+        }
+      });
+      // 처음엔 아주 빠르게, 끝날 무렵 살짝 느려짐
+      const gap = el < 3500 ? 35 : 35 + (el - 3500) / 12;
+      if (running) { setTimeout(() => requestAnimationFrame(tick), gap); return; }
+      history.unshift(n); save(); render();
+      $hint.textContent = '🎉 행운의 번호!';
+      $draw.disabled = false;
+      $draw.textContent = '다시 뽑기';
+    };
+    requestAnimationFrame(tick);
+  });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    if (!history.length || !confirm('뽑은 번호 기록을 모두 지울까요?')) return;
+    history = []; save(); render();
+    digits.forEach((d) => { d.textContent = '?'; d.className = ''; });
+    $num.classList.add('idle'); $draw.textContent = '번호 뽑기';
+    $hint.textContent = '버튼을 눌러 번호를 뽑아 주세요';
+  });
+})();
+</script>
+</body>
+</html>
