@@ -3,6 +3,7 @@ import { Toast } from './components/ui';
 import BgmButton from './components/BgmButton';
 import Intro from './components/Intro';
 import Cover from './sections/Cover';
+import LuckyNumber from './sections/LuckyNumber';
 import Greeting from './sections/Greeting';
 import Growth from './sections/Growth';
 import Gallery from './sections/Gallery';
@@ -27,6 +28,7 @@ export default function App() {
     <div className="page">
       <main className="app">
         <Cover />
+        <LuckyNumber />
         <Greeting />
         <Growth />
         <Gallery />

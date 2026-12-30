@@ -17,6 +17,14 @@ const nick = callName(BABY_NAME); // 받침이 있으면 '이'가 붙습니다 (
 export const invitation = {
   concept: '작은 손, 커다란 사랑',
 
+  /* 행운권 추첨: 행사 당일(한국 시간)에만 첫 화면 아래에 번호가 보입니다. 미리 보기는 주소 뒤에 ?lucky */
+  lucky: {
+    enabled: true,
+    title: '규리 돌잔치 행운 번호',
+    min: 100,
+    max: 999,
+  },
+
   /* 배경음악: public/audio/bgm.mp3 파일을 넣으면 오른쪽 위에 ♪ 버튼이 생깁니다 (없으면 숨김) */
   music: {
     src: 'audio/bgm.mp3',
