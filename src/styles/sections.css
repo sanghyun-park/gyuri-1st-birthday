@@ -672,13 +672,17 @@
   letter-spacing: 0.08em;
   color: var(--brown);
 }
-.lucky__desc {
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--brown-soft);
+.lucky__card--thanks {
+  padding: 22px 20px;
 }
-.lucky__desc strong {
-  color: var(--brown);
+.lucky__card--thanks::before,
+.lucky__card--thanks::after {
+  display: none;
+}
+.lucky__thanks {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
 }
 .lucky__note {
   margin-top: 12px;

@@ -17,9 +17,12 @@ const nick = callName(BABY_NAME); // 받침이 있으면 '이'가 붙습니다 (
 export const invitation = {
   concept: '작은 손, 커다란 사랑',
 
-  /* 행운권 추첨: 행사 당일(한국 시간)에만 첫 화면 아래에 번호가 보입니다. 미리 보기는 주소 뒤에 ?lucky */
+  /* 행운권 추첨: 행사 당일 showFrom~showUntil(한국 시간)에만 첫 화면 아래에 번호가 보이고,
+     그 뒤에는 번호를 지우고 감사 인사를 보여 줍니다. 미리 보기: 주소 뒤에 ?lucky / ?lucky=thanks */
   lucky: {
     enabled: true,
+    showFrom: '12:00',
+    showUntil: '18:00',
     title: '규리 돌잔치 행운 번호',
     min: 100,
     max: 999,
