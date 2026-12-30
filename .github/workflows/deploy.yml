@@ -1,10 +1,24 @@
 # main 브랜치에 push하면 자동으로 빌드해서 GitHub Pages에 배포합니다.
+#
+# 행사가 끝난 뒤(EVENT_END 이후)에는 초대장 대신 감사 페이지(thanks-page/)만 배포합니다.
+# - 2027-01-03 18:00(한국 시간)에 예약 실행되어 자동으로 감사 페이지로 바뀝니다.
+#   (GitHub 예약 실행은 정시보다 수십 분 늦을 수 있습니다. 그 사이에는 초대장 화면이 스스로 가려집니다.)
+# - 그 뒤에 push해도 감사 페이지만 배포되어 사진·연락처 파일이 다시 올라가지 않습니다.
+# - 수동 실행(Actions → Run workflow)에서 mode를 골라 강제로 바꿀 수 있습니다.
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '0 9 3 1 *' # 매년 1월 3일 09:00 UTC = 18:00 KST
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'auto: 시간에 따라 / invitation: 초대장 / thanks: 감사 페이지'
+        type: choice
+        options: [auto, invitation, thanks]
+        default: auto
 
 permissions:
   contents: read
@@ -15,17 +29,40 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  EVENT_END: '2027-01-03T18:00:00+09:00'
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+
+      - name: 배포할 화면 결정
+        id: mode
+        run: |
+          mode="${{ inputs.mode || 'auto' }}"
+          if [ "$mode" = "auto" ]; then
+            if [ "$(date -u +%s)" -ge "$(date -u -d "$EVENT_END" +%s)" ]; then mode=thanks; else mode=invitation; fi
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "배포 화면: $mode"
+
+      - if: steps.mode.outputs.mode == 'invitation'
+        uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-      - run: npm ci
-      - run: npm run build
+      - if: steps.mode.outputs.mode == 'invitation'
+        run: npm ci && npm run build
+
+      - name: 감사 페이지만 준비 (사진·영상·음악·연락처 제외)
+        if: steps.mode.outputs.mode == 'thanks'
+        run: |
+          mkdir -p dist
+          cp thanks-page/index.html thanks-page/og-thanks.jpg dist/
+          cp thanks-page/index.html dist/404.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
