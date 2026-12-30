@@ -55,6 +55,12 @@ jobs:
           cache: npm
       - if: steps.mode.outputs.mode == 'invitation'
         run: npm ci && npm run build
+        env:
+          # 이름·연락처는 저장소 Secrets에서 넣습니다 (코드와 기록에 남지 않도록)
+          VITE_DAD_NAME: ${{ secrets.VITE_DAD_NAME }}
+          VITE_DAD_PHONE: ${{ secrets.VITE_DAD_PHONE }}
+          VITE_MOM_NAME: ${{ secrets.VITE_MOM_NAME }}
+          VITE_MOM_PHONE: ${{ secrets.VITE_MOM_PHONE }}
 
       - name: 감사 페이지만 준비 (사진·영상·음악·연락처 제외)
         if: steps.mode.outputs.mode == 'thanks'

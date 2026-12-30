@@ -39,8 +39,11 @@ export const invitation = {
   },
 
   parents: [
-    { role: '아빠', name: '박상현', phone: '010-7670-5440' },
-    { role: '엄마', name: '이숙용', phone: '010-2013-8131' },
+    // 이름·연락처는 공개 저장소에 남지 않도록 빌드할 때 환경변수에서 넣습니다.
+    // - 배포: GitHub 저장소 Settings → Secrets and variables → Actions 의 Secrets
+    // - 내 컴퓨터: 프로젝트 폴더의 .env.local 파일 (.env.example 참고, 저장소에 올라가지 않음)
+    { role: '아빠', name: import.meta.env.VITE_DAD_NAME ?? '', phone: import.meta.env.VITE_DAD_PHONE ?? '' },
+    { role: '엄마', name: import.meta.env.VITE_MOM_NAME ?? '', phone: import.meta.env.VITE_MOM_PHONE ?? '' },
   ],
 
   /* ───────── 행사 정보 ───────── */
